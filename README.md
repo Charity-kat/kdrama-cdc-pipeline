@@ -1,5 +1,5 @@
 # K-Drama CDC Data Engineering Pipeline
-
+![K-Drama CDC Pipeline](banner.png)
 A containerized Change Data Capture (CDC) data pipeline that extracts K-Drama metadata and regional streaming availability from the TMDB API, archives raw snapshots to **Azure Blob Storage** (Bronze layer), and maintains **Slowly Changing Dimension (SCD) Type 2** historical tracking in **Azure SQL Database** (Gold layer).
 
 ## Architecture Overview
