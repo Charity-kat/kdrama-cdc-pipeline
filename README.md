@@ -39,3 +39,36 @@ AZURE_SQL_SERVER=your-server.database.windows.net
 AZURE_SQL_DATABASE=KDramaCDCWarehouse
 AZURE_SQL_USERNAME=your_sql_username
 AZURE_SQL_PASSWORD=your_sql_password
+```
+
+## Running with Docker
+
+Build the image:
+
+```bash
+docker build -t kdrama-cdc-pipeline .
+```
+
+Run the pipeline end-to-end:
+
+```bash
+docker run --rm --env-file .env kdrama-cdc-pipeline
+```
+
+## Running Locally (Without Docker)
+
+```bash
+python -m venv venv
+# Windows PowerShell:
+.\venv\Scripts\Activate.ps1
+# macOS / Linux:
+source venv/bin/activate
+
+pip install -r requirements.txt
+python pipeline.py
+```
+
+## Data Quality & SCD Type 2 Notes
+
+- **Verified TMDB IDs**: Ensures accurate TV series matching (for example, *Lovely Runner* uses TMDB TV ID `230923`).
+- **Serverless SQL Wake-Up**: On serverless Azure SQL tiers, an initial connection after idle periods may return transient availability errors (`40613`) while the database resumes; retrying once the database is online completes the SCD Type 2 run.
