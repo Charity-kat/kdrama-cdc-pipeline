@@ -1,0 +1,8 @@
+﻿venv/
+.env
+__pycache__/
+venv/
+__pycache__/
+*.pyc
+.env
+local_history.json
